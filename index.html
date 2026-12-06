@@ -51,7 +51,9 @@ select{font-family:inherit;font-size:14px;background:var(--bg2);border:1px solid
 .hint{text-align:center;color:var(--dim);font-size:12px;margin-top:10px}
 footer{margin-top:26px;text-align:center;color:var(--dim);font-size:12px}
 </style>
-</head>
+<style>/* simfix-2026-12-06 tap targets: min touch size 44x44px (simulation #5) */
+button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]{min-height:44px;min-width:44px}
+</style></head>
 <body>
 <div class="wrap">
 <header>
