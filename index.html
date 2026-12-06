@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>استوديو الميمز | ميمز وبوستات بالعربي</title>
 <meta name="description" content="اعمل ميمز وبوستات عربية في ثواني: ارفع صورتك أو اختار خلفية، اكتب نصك، وحمّل أو شارك الصورة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -212,16 +212,20 @@ function buildPanel(){
     up.querySelector("input").onchange=e=>{
       const f=e.target.files[0];if(!f)return;
       const img=new Image();
-      img.onload=()=>{M.img=img;draw();URL.revokeObjectURL(img.src)};
-      img.src=URL.createObjectURL(f);
+      const u=URL.createObjectURL(f);
+      img.onload=()=>{M.img=img;draw();URL.revokeObjectURL(u)};
+      img.onerror=()=>URL.revokeObjectURL(u);
+      img.src=u;
     };
     p.appendChild(up);
     const up2=el('<label class="upbtn" style="margin-top:8px">🖼️ صورة تانية — قالب قبل/بعد'+(M.img2?'':' (اختياري)')+'<input type="file" accept="image/*" hidden></label>');
     up2.querySelector("input").onchange=e=>{
       const f=e.target.files[0];if(!f)return;
       const img=new Image();
-      img.onload=()=>{M.img2=img;buildPanel();draw();URL.revokeObjectURL(img.src)};
-      img.src=URL.createObjectURL(f);
+      const u=URL.createObjectURL(f);
+      img.onload=()=>{M.img2=img;buildPanel();draw();URL.revokeObjectURL(u)};
+      img.onerror=()=>URL.revokeObjectURL(u);
+      img.src=u;
     };
     p.appendChild(up2);
     if(M.img2){
@@ -263,8 +267,10 @@ function buildPanel(){
     upb.querySelector("input").onchange=e=>{
       const f=e.target.files[0];if(!f)return;
       const img=new Image();
-      img.onload=()=>{P.img=img;buildPanel();draw();URL.revokeObjectURL(img.src)};
-      img.src=URL.createObjectURL(f);
+      const u=URL.createObjectURL(f);
+      img.onload=()=>{P.img=img;buildPanel();draw();URL.revokeObjectURL(u)};
+      img.onerror=()=>URL.revokeObjectURL(u);
+      img.src=u;
     };
     p.appendChild(upb);
     if(P.img){
@@ -358,8 +364,10 @@ buildPanel();draw();
 function takeImage(f){
   if(!f||!/^image\//.test(f.type))return false;
   const img=new Image();
-  img.onload=()=>{if(mode==="meme")M.img=img;else P.img=img;buildPanel();draw();URL.revokeObjectURL(img.src)};
-  img.src=URL.createObjectURL(f);return true;
+  const u=URL.createObjectURL(f);
+  img.onload=()=>{if(mode==="meme")M.img=img;else P.img=img;buildPanel();draw();URL.revokeObjectURL(u)};
+  img.onerror=()=>URL.revokeObjectURL(u);
+  img.src=u;return true;
 }
 document.addEventListener("paste",e=>{
   const items=(e.clipboardData&&e.clipboardData.items)||[];
