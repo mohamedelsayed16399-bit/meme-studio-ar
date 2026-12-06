@@ -101,6 +101,16 @@ const QUOTES=[
 "متقارنش يومك الأول بسنة حد العاشرة",
 "الله مع الصابرين"
 ];
+const MEMES=[ // قوالب ميمز عربية رائجة: [النص اللي فوق، النص اللي تحت]
+["لما أقول هذاكر من بكرة","وأنا عارف إن بكرة مش هييجي"],
+["أمي: نام بدري عشان تصحى نشيط","أنا الساعة ٤ الفجر:"],
+["لما المرتب ينزل","وأنا بدفع اللي عليّا في نفس اليوم"],
+["المدير: عايز الشغل يخلص النهارده","أنا: حاضر… (بيخلص الأسبوع الجاي)"],
+["لما أفتح التلاجة للمرة العاشرة","يمكن الأكل اتغير"],
+["صحابي: يلا نخرج","أنا: تمام، خمس دقايق وأجهز"],
+["لما النت يقطع في نص الاجتماع","أنا بعمل نفسي سامع كل حاجة"],
+["أنا بعد ما أخلص آخر امتحان","حرية… لحد ما النتيجة تطلع"]
+];
 let drag=null;
 </script>
 <script>
@@ -239,6 +249,14 @@ function buildPanel(){
     p.appendChild(el('<div class="lbl">النص اللي تحت</div>'));
     const t2=el('<textarea maxlength="120" placeholder="مثال: أنا:"></textarea>');t2.value=M.bottom;
     t2.oninput=()=>{M.bottom=t2.value;draw()};p.appendChild(t2);
+    p.appendChild(el('<div class="lbl">قوالب ميمز رائجة (اضغط تملّي النصين)</div>'));
+    const mm=el('<div class="emojis" style="margin-bottom:4px"></div>');
+    MEMES.forEach(pr=>{
+      const b=el('<button style="font-size:12px;font-family:inherit">'+pr[0]+'</button>');
+      b.onclick=()=>{M.top=pr[0];M.bottom=pr[1];buildPanel();draw()};
+      mm.appendChild(b);
+    });
+    p.appendChild(mm);
     p.appendChild(el('<div class="lbl">حجم الخط</div>'));
     const r=el('<div class="row"><input type="range" min="36" max="130" value="'+M.size+'"><span>'+M.size+'</span></div>');
     const rng=r.querySelector("input"),sp=r.querySelector("span");
