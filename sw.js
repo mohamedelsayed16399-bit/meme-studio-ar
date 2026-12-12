@@ -1,5 +1,5 @@
 // service worker — التحديثات توصل للمستخدم على طول، والأوفلاين لسه شغال
-const CACHE = 'meme-studio-ar-v7';
+const CACHE = 'meme-studio-ar-v8';
 const PREFIX = 'meme-studio-ar-';
 const CORE = ['./', './index.html', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './icon.svg', './install.js', './manifest.json'];
 function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE; }
